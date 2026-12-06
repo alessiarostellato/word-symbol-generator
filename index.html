@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Word Symbol</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <main class="app">
+
+        <section class="symbol-area">
+
+            <svg id="symbolCanvas" viewBox="0 0 900 600"></svg>
+
+        </section>
+
+        <section class="controls">
+
+            <input
+                id="wordInput"
+                type="text"
+                maxlength="25"
+                placeholder="Type a word"
+                autocomplete="off"
+                spellcheck="false">
+
+            <div class="slider-wrapper">
+
+                <input
+                    id="hueSlider"
+                    type="range"
+                    min="0"
+                    max="360"
+                    value="220">
+
+            </div>
+
+            <div class="slider-wrapper">
+
+                <input
+                    id="lightSlider"
+                    type="range"
+                    min="0"
+                    max="100"
+                    value="50">
+
+            </div>
+
+            <div class="buttons">
+
+                <button id="pngBtn">PNG</button>
+
+                <button id="svgBtn">SVG</button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

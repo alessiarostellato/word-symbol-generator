@@ -1,0 +1,238 @@
+/* ===========================
+   RESET
+=========================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+}
+
+body {
+    background: #ffffff;
+    font-family: "Montserrat", sans-serif;
+    overflow: hidden;
+}
+
+/* ===========================
+   LAYOUT
+=========================== */
+
+.app {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ===========================
+   AREA SIMBOLO
+=========================== */
+
+.symbol-area {
+    width: 900px;
+    height: 460px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+#symbolCanvas {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+/* ===========================
+   CONTROLLI
+=========================== */
+
+.controls {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 10px;
+}
+
+/* ===========================
+   INPUT
+=========================== */
+
+#wordInput {
+    width: 520px;
+    border: none;
+    border-bottom: 2px solid #222;
+    outline: none;
+    background: transparent;
+    text-align: center;
+    font-family: "Montserrat", sans-serif;
+    font-size: 32px;
+    font-weight: 300;
+    padding-bottom: 12px;
+}
+
+#wordInput::placeholder {
+    color: #bdbdbd;
+}
+
+/* ===========================
+   SLIDERS
+=========================== */
+
+.slider-wrapper {
+    width: 300px;
+    margin-top: 42px;
+}
+
+.slider-wrapper-light {
+    margin-top: 18px;
+}
+
+#hueSlider,
+#lightSlider {
+    width: 100%;
+    height: 10px;
+    appearance: none;
+    -webkit-appearance: none;
+    border-radius: 999px;
+}
+
+#hueSlider {
+    background: linear-gradient(
+        90deg,
+        #ff0000,
+        #ffff00,
+        #00ff00,
+        #00ffff,
+        #0000ff,
+        #ff00ff,
+        #ff0000
+    );
+}
+
+#lightSlider {
+    background: linear-gradient(
+        90deg,
+        #ffffff,
+        #d9d9d9,
+        #8a8a8a,
+        #000000
+    );
+}
+
+#hueSlider::-webkit-slider-thumb,
+#lightSlider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: white;
+    border: 2px solid #222;
+    cursor: pointer;
+}
+
+#hueSlider::-moz-range-thumb,
+#lightSlider::-moz-range-thumb {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: white;
+    border: 2px solid #222;
+    cursor: pointer;
+}
+
+/* ===========================
+   BOTTONI
+=========================== */
+
+.buttons {
+    display: flex;
+    gap: 34px;
+    margin-top: 48px;
+}
+
+button {
+    width: 170px;
+    height: 56px;
+    border: 2px solid #222;
+    border-radius: 14px;
+    background: #fff;
+    font-family: "Montserrat", sans-serif;
+    font-size: 18px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #222;
+    color: white;
+}
+@media (max-width: 700px) {
+
+    body {
+        overflow: auto;
+    }
+
+    .app {
+        height: auto;
+        min-height: 100vh;
+        justify-content: flex-start;
+        padding: 24px 16px 28px;
+    }
+
+    .symbol-area {
+        width: 100%;
+        height: 280px;
+    }
+
+    #symbolCanvas {
+        width: 100%;
+        height: 100%;
+    }
+
+    .controls {
+        margin-top: 6px;
+    }
+
+    #wordInput {
+        width: 100%;
+        max-width: 360px;
+        font-size: 24px;
+        padding-bottom: 10px;
+    }
+
+    .slider-wrapper {
+        width: 100%;
+        max-width: 320px;
+        margin-top: 28px;
+    }
+
+    .slider-wrapper-light {
+        margin-top: 14px;
+    }
+
+    .buttons {
+        width: 100%;
+        max-width: 320px;
+        flex-direction: column;
+        gap: 14px;
+        margin-top: 28px;
+    }
+
+    button {
+        width: 100%;
+        height: 52px;
+        font-size: 17px;
+    }
+}
