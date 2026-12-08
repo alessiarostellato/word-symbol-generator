@@ -463,27 +463,40 @@ button{
     display:flex;
     flex-direction:column;
     gap:14px;
+    align-items:stretch;
   }
 
   .side-column{
-    order:-1;
+    display:contents;
+  }
+
+  .side-header{
+    order:1;
+    display:flex;
+    align-items:center;
+    gap:10px;
   }
 
   .preview-column{
-    order:1;
+    order:2;
+  }
+
+  .color-card{
+    order:3;
+  }
+
+  .export-card{
+    order:4;
   }
 
   .side-title h1{
     font-size:22px;
   }
 
-  .side-header{
-    gap:8px;
-  }
-
   .side-mark{
     width:56px;
     height:56px;
+    margin-top:0;
   }
 
   .symbol-card{
