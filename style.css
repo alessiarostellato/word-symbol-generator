@@ -114,7 +114,7 @@ button{
   transform:translateY(-1px);
 }
 
-.icon-btn img{
+.icon-btn svg{
   width:20px;
   height:20px;
   display:block;
@@ -226,7 +226,6 @@ button{
   color:var(--muted);
 }
 
-
 .color-card,
 .export-card{
   padding:18px;
@@ -263,6 +262,7 @@ button{
   border:1px solid rgba(17,17,17,.08);
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);
   flex:0 0 auto;
+  background:#fff;
 }
 
 .palette-swatch.is-empty{
@@ -295,15 +295,15 @@ button{
 .color-box::after{
   content:"";
   position:absolute;
-  top: var(--cursor-y);
-  left: var(--cursor-x);
+  top:var(--cursor-y);
+  left:var(--cursor-x);
   width:22px;
   height:22px;
   border-radius:50%;
   border:3px solid rgba(255,255,255,.95);
   box-shadow:0 0 0 1px rgba(17,17,17,.16);
   background:transparent;
-  transform: translate(-50%, -50%);
+  transform:translate(-50%, -50%);
   pointer-events:none;
 }
 
@@ -409,7 +409,7 @@ button{
   background:#f7f7fb;
 }
 
-.export-actions button img{
+.export-actions button svg{
   width:18px;
   height:18px;
   display:block;
@@ -429,6 +429,12 @@ button{
 
 .symbol-card.is-dark .palette-swatch{
   border-color:rgba(255,255,255,.10);
+}
+
+.symbol-card.is-dark .side-mark svg path,
+.symbol-card.is-dark .side-mark svg circle{
+  stroke:#fff;
+  fill:#fff;
 }
 
 @media (max-width: 1080px){
@@ -455,35 +461,8 @@ button{
 
 @media (max-width: 720px){
   .app{
-    width:100%;
-    padding:12px;
-    margin:0;
-    min-height:100dvh;
-  }
-
-  .layout{
-    display:flex;
-    flex-direction:column;
-    gap:12px;
-    align-items:stretch;
-  }
-
-  .preview-column,
-  .side-column{
-    width:100%;
-  }
-
-  .side-column{
-    gap:12px;
-  }
-
-  .side-header{
-    gap:10px;
-  }
-
-  .side-mark{
-    width:56px;
-    height:56px;
+    width:min(100vw - 20px, 100%);
+    padding-top:14px;
   }
 
   .side-title h1{
@@ -491,48 +470,34 @@ button{
   }
 
   .symbol-card{
-    min-height:auto;
+    min-height:420px;
     padding:14px;
   }
 
   .symbol-stage{
-    min-height:300px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-  }
-
-  #symbolCanvas{
-    transform:scale(.92);
-    transform-origin:center center;
-  }
-
-  .word-row{
-    left:14px;
-    right:14px;
-    bottom:14px;
+    min-height:390px;
   }
 
   .word-row input{
-    height:56px;
+    height:58px;
     font-size:18px;
   }
 
-  .color-card,
-  .export-card{
-    padding:14px;
-  }
-
   .palette-row{
-    gap:6px;
+    gap:10px;
+    flex-wrap:wrap;
   }
 
   .palette-swatch{
-    width:100%;
-    aspect-ratio:1 / 1;
+    width:48px;
+    height:48px;
   }
 
   .export-actions{
     grid-template-columns:1fr;
+  }
+
+  .symbol-card.is-expanded{
+    inset:10px;
   }
 }
