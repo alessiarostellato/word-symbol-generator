@@ -456,7 +456,7 @@ button{
 @media (max-width: 720px){
   .app{
     width:min(100vw - 20px, 100%);
-    padding-top:14px;
+    padding-top:12px;
   }
 
   .layout{
@@ -499,14 +499,19 @@ button{
     margin-top:0;
   }
 
-  .symbol-card{
-    min-height:520px;
-    padding:14px;
-  }
+.symbol-card{
+  min-height:450px; !important
+}
 
-  .symbol-stage{
-    min-height:450px;
-  }
+.symbol-stage{
+  min-height:500px; !important
+  overflow:visible;
+}
+
+#symbolCanvas{
+  transform:scale(1.60);
+  transform-origin:center center;
+}
 
   .word-row input{
     height:58px;
