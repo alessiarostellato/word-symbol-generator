@@ -592,6 +592,12 @@ function toggleGrid() {
 
 input.addEventListener("input", updateSymbol);
 
+input.addEventListener("blur", () => {
+  setTimeout(() => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, 100);
+});
+
 baseColorInput.addEventListener("input", () => {
   const value = normalizeHex(baseColorInput.value);
   if (value) applyHexColor(value, { save: true });
