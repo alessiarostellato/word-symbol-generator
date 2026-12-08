@@ -455,72 +455,74 @@ button{
 
 @media (max-width: 720px){
   .app{
-    width:min(100vw - 20px, 100%);
-    padding-top:12px;
+    width:100%;
+    padding:12px;
+    margin:0;
   }
 
   .layout{
     display:flex;
     flex-direction:column;
-    gap:14px;
+    gap:12px;
     align-items:stretch;
   }
 
+  .preview-column,
   .side-column{
-    display:contents;
+    width:100%;
+  }
+
+  .side-column{
+    gap:12px;
   }
 
   .side-header{
-    order:1;
-    display:flex;
-    align-items:center;
     gap:10px;
   }
 
-  .preview-column{
-    order:2;
-  }
-
-  .color-card{
-    order:3;
-  }
-
-  .export-card{
-    order:4;
+  .side-mark{
+    width:56px;
+    height:56px;
   }
 
   .side-title h1{
     font-size:22px;
   }
 
-  .side-mark{
-    width:56px;
-    height:56px;
-    margin-top:0;
+  .symbol-card{
+    min-height:auto;
+    padding:14px;
   }
 
-.symbol-card{
-  min-height:450px; !important
-}
+  .symbol-stage{
+    min-height:300px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
 
-.symbol-stage{
-  min-height:500px; !important
-  overflow:visible;
-}
+  #symbolCanvas{
+    transform:scale(.92);
+    transform-origin:center center;
+  }
 
-#symbolCanvas{
-  transform:scale(1.60);
-  transform-origin:center center;
-}
+  .word-row{
+    left:14px;
+    right:14px;
+    bottom:14px;
+  }
 
   .word-row input{
-    height:58px;
+    height:56px;
     font-size:18px;
   }
 
+  .color-card,
+  .export-card{
+    padding:14px;
+  }
+
   .palette-row{
-    display:grid;
-    grid-template-columns:repeat(7, minmax(0, 1fr));
     gap:6px;
   }
 
@@ -531,9 +533,5 @@ button{
 
   .export-actions{
     grid-template-columns:1fr;
-  }
-
-  .symbol-card.is-expanded{
-    inset:10px;
   }
 }
