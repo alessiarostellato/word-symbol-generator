@@ -459,17 +459,40 @@ button{
     padding-top:14px;
   }
 
+  .layout{
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+  }
+
+  .side-column{
+    order:-1;
+  }
+
+  .preview-column{
+    order:1;
+  }
+
   .side-title h1{
     font-size:22px;
   }
 
+  .side-header{
+    gap:8px;
+  }
+
+  .side-mark{
+    width:56px;
+    height:56px;
+  }
+
   .symbol-card{
-    min-height:420px;
+    min-height:520px;
     padding:14px;
   }
 
   .symbol-stage{
-    min-height:390px;
+    min-height:450px;
   }
 
   .word-row input{
@@ -478,13 +501,14 @@ button{
   }
 
   .palette-row{
-    gap:10px;
-    flex-wrap:wrap;
+    display:grid;
+    grid-template-columns:repeat(7, minmax(0, 1fr));
+    gap:6px;
   }
 
   .palette-swatch{
-    width:48px;
-    height:48px;
+    width:100%;
+    aspect-ratio:1 / 1;
   }
 
   .export-actions{
