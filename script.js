@@ -32,7 +32,6 @@ const spacingX = 120;
 const spacingY = 70;
 const SYMBOL_BASE_RADIUS = 8;
 const MAX_SAVED_COLORS = 7;
-
 const DEFAULT_HEX = "#4F46FF";
 
 const gridLayer = document.createElementNS(SVG_NS, "g");
@@ -47,6 +46,8 @@ let expandedPreview = false;
 let showGrid = false;
 let hueDragging = false;
 let boxDragging = false;
+let hueMoved = false;
+let boxMoved = false;
 
 let currentH = 242;
 let currentS = 72;
@@ -105,78 +106,6 @@ function rgbToHex(r, g, b) {
     .map(v => clamp(Math.round(v), 0, 255).toString(16).padStart(2, "0"))
     .join("")
     .toUpperCase();
-}
-
-function rgbToHsl(r, g, b) {
-  r /= 255;
-  g /= 255;
-  b /= 255;
-
-  const max = Math.max(r, g, b);
-  const min = Math.min(r, g, b);
-  const l = (max + min) / 2;
-
-  if (max === min) {
-    return { h: 0, s: 0, l: l * 100 };
-  }
-
-  const d = max - min;
-  const s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
-
-  let h;
-  switch (max) {
-    case r:
-      h = (g - b) / d + (g < b ? 6 : 0);
-      break;
-    case g:
-      h = (b - r) / d + 2;
-      break;
-    default:
-      h = (r - g) / d + 4;
-  }
-
-  h /= 6;
-  return { h: h * 360, s: s * 100, l: l * 100 };
-}
-
-function hslToRgb(h, s, l) {
-  h = ((h % 360) + 360) % 360;
-  s /= 100;
-  l /= 100;
-
-  if (s === 0) {
-    const v = l * 255;
-    return { r: v, g: v, b: v };
-  }
-
-  const hue2rgb = (p, q, t) => {
-    if (t < 0) t += 1;
-    if (t > 1) t -= 1;
-    if (t < 1 / 6) return p + (q - p) * 6 * t;
-    if (t < 1 / 2) return q;
-    if (t < 2 / 3) return p + (q - p) * (2 / 3 - t) * 6;
-    return p;
-  };
-
-  const q = l < 0.5 ? l * (1 + s) : l + s - l * s;
-  const p = 2 * l - q;
-
-  return {
-    r: hue2rgb(p, q, h + 1 / 3) * 255,
-    g: hue2rgb(p, q, h) * 255,
-    b: hue2rgb(p, q, h - 1 / 3) * 255
-  };
-}
-
-function hexToHsl(hex) {
-  const rgb = hexToRgb(hex);
-  if (!rgb) return null;
-  return rgbToHsl(rgb.r, rgb.g, rgb.b);
-}
-
-function hslToHex(h, s, l) {
-  const rgb = hslToRgb(h, s, l);
-  return rgbToHex(rgb.r, rgb.g, rgb.b);
 }
 
 function rgbToHsv(r, g, b) {
@@ -592,15 +521,10 @@ function toggleGrid() {
 
 input.addEventListener("input", updateSymbol);
 
-input.addEventListener("blur", () => {
-  setTimeout(() => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }, 100);
-});
-
 baseColorInput.addEventListener("input", () => {
-  const value = normalizeHex(baseColorInput.value);
-  if (value) applyHexColor(value, { save: true });
+  const raw = baseColorInput.value.trim();
+  if (!/^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{3})$/.test(raw)) return;
+  applyHexColor(raw, { save: false });
 });
 
 baseColorInput.addEventListener("change", () => {
@@ -618,7 +542,7 @@ gridBtn.addEventListener("click", toggleGrid);
 if (hueTrack) {
   hueTrack.addEventListener("pointerdown", (e) => {
     hueDragging = true;
-    dragStartColor = currentColor;
+    hueMoved = false;
     if (hueTrack.setPointerCapture) hueTrack.setPointerCapture(e.pointerId);
     setHueFromClientX(e.clientX, false);
   });
@@ -627,29 +551,39 @@ if (hueTrack) {
 if (colorBox) {
   colorBox.addEventListener("pointerdown", (e) => {
     boxDragging = true;
-    dragStartColor = currentColor;
+    boxMoved = false;
     if (colorBox.setPointerCapture) colorBox.setPointerCapture(e.pointerId);
     setColorBoxFromClient(e.clientX, e.clientY, false);
   });
 }
 
 window.addEventListener("pointermove", (e) => {
-  if (hueDragging) setHueFromClientX(e.clientX, false);
-  if (boxDragging) setColorBoxFromClient(e.clientX, e.clientY, false);
+  if (hueDragging) {
+    hueMoved = true;
+    setHueFromClientX(e.clientX, false);
+  }
+  if (boxDragging) {
+    boxMoved = true;
+    setColorBoxFromClient(e.clientX, e.clientY, false);
+  }
 });
 
 window.addEventListener("pointerup", () => {
-  if ((hueDragging || boxDragging) && currentColor !== dragStartColor) {
+  if ((hueDragging && hueMoved) || (boxDragging && boxMoved)) {
     saveColor(currentColor);
     renderPalette();
   }
   hueDragging = false;
   boxDragging = false;
+  hueMoved = false;
+  boxMoved = false;
 });
 
 window.addEventListener("pointercancel", () => {
   hueDragging = false;
   boxDragging = false;
+  hueMoved = false;
+  boxMoved = false;
 });
 
 renderPalette();
