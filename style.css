@@ -461,8 +461,49 @@ button{
 
 @media (max-width: 720px){
   .app{
-    width:min(100vw - 20px, 100%);
-    padding-top:14px;
+    width:100%;
+    padding:12px;
+    margin:0;
+    min-height:100dvh;
+  }
+
+  .layout{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    align-items:stretch;
+  }
+
+  .side-column{
+    display:contents;
+  }
+
+  .side-header{
+    order:1;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-top:0;
+  }
+
+  .preview-column{
+    order:2;
+    width:100%;
+  }
+
+  .color-card{
+    order:3;
+  }
+
+  .export-card{
+    order:4;
+  }
+
+  .side-mark{
+    width:56px;
+    height:56px;
+    flex:0 0 auto;
+    margin-top:0;
   }
 
   .side-title h1{
@@ -470,27 +511,42 @@ button{
   }
 
   .symbol-card{
-    min-height:420px;
+    min-height:340px;
     padding:14px;
   }
 
   .symbol-stage{
-    min-height:390px;
+    min-height:240px;
+  }
+
+  #symbolCanvas{
+    transform:scale(.92);
+    transform-origin:center center;
+  }
+
+  .word-row{
+    left:14px;
+    right:14px;
+    bottom:14px;
   }
 
   .word-row input{
-    height:58px;
+    height:56px;
     font-size:18px;
   }
 
+  .color-card,
+  .export-card{
+    padding:14px;
+  }
+
   .palette-row{
-    gap:10px;
-    flex-wrap:wrap;
+    gap:6px;
   }
 
   .palette-swatch{
-    width:48px;
-    height:48px;
+    width:100%;
+    aspect-ratio:1 / 1;
   }
 
   .export-actions{
