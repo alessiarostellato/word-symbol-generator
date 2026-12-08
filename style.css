@@ -190,7 +190,7 @@ button{
 .side-header{
   margin-top:4px;
   display:flex;
-  align-items:flex-start;
+  align-items:center;
   gap:14px;
 }
 
