@@ -26,8 +26,8 @@ const positions = [
   [1, 6], [2, 6]
 ];
 
-const startX = 230;
-const startY = 40;
+const startX = 240;
+const startY = 90;
 const spacingX = 120;
 const spacingY = 70;
 const SYMBOL_BASE_RADIUS = 8;
