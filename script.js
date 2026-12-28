@@ -34,6 +34,13 @@ const SYMBOL_BASE_RADIUS = 8;
 const MAX_SAVED_COLORS = 7;
 const DEFAULT_HEX = "#4F46FF";
 
+// Area visibile del disegno. Su mobile è ritagliata attorno alla griglia,
+// così griglia e simbolo sono grandi, con un po' di margine ai lati.
+// Entrambe hanno lo stesso centro (450, 300), usato da centerSymbol().
+const DESKTOP_VIEWBOX = "0 0 900 600";
+const MOBILE_VIEWBOX = "180 50 540 500";
+const mobileQuery = window.matchMedia("(max-width: 720px)");
+
 const gridLayer = document.createElementNS(SVG_NS, "g");
 const symbolLayer = document.createElementNS(SVG_NS, "g");
 gridLayer.classList.add("grid-layer");
@@ -500,21 +507,28 @@ function exportPng() {
   img.src = url;
 }
 
+function updateViewBox() {
+  svg.setAttribute("viewBox", mobileQuery.matches ? MOBILE_VIEWBOX : DESKTOP_VIEWBOX);
+}
+
 function toggleDarkPreview() {
   darkPreview = !darkPreview;
   symbolCard.classList.toggle("is-dark", darkPreview);
+  themeBtn.setAttribute("aria-pressed", darkPreview);
   drawGrid();
 }
 
 function toggleExpanded() {
   expandedPreview = !expandedPreview;
   symbolCard.classList.toggle("is-expanded", expandedPreview);
+  expandBtn.setAttribute("aria-pressed", expandedPreview);
   document.body.style.overflow = expandedPreview ? "hidden" : "";
 }
 
 function toggleGrid() {
   showGrid = !showGrid;
   svg.classList.toggle("show-grid", showGrid);
+  gridBtn.setAttribute("aria-pressed", showGrid);
   drawGrid();
   updateSymbol();
 }
@@ -538,6 +552,7 @@ svgBtn.addEventListener("click", exportSvg);
 themeBtn.addEventListener("click", toggleDarkPreview);
 expandBtn.addEventListener("click", toggleExpanded);
 gridBtn.addEventListener("click", toggleGrid);
+mobileQuery.addEventListener("change", updateViewBox);
 
 if (hueTrack) {
   hueTrack.addEventListener("pointerdown", (e) => {
@@ -586,6 +601,7 @@ window.addEventListener("pointercancel", () => {
   boxMoved = false;
 });
 
+updateViewBox();
 renderPalette();
 drawGrid();
 updateSymbol();
