@@ -126,6 +126,13 @@ button{
   border-color:rgba(255,255,255,.12);
 }
 
+/* Pulsante attivo (notte, espandi, griglia) */
+.symbol-card .icon-btn[aria-pressed="true"]{
+  background:#55585F;
+  border-color:#55585F;
+  color:#fff;
+}
+
 .symbol-stage{
   width:100%;
   height:100%;
@@ -409,9 +416,9 @@ button{
   background:#f7f7fb;
 }
 
-.export-actions button svg{
-  width:18px;
-  height:18px;
+.export-actions button img{
+  width:22px;
+  height:22px;
   display:block;
 }
 
@@ -510,24 +517,33 @@ button{
     font-size:22px;
   }
 
+  /* Pulsanti, disegno e campo di testo in colonna: non si sovrappongono più */
   .symbol-card{
-    min-height:340px;
+    min-height:0;
     padding:14px;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+  }
+
+  .card-toolbar{
+    position:static;
+    justify-content:flex-end;
   }
 
   .symbol-stage{
-    min-height:240px;
+    height:auto;
+    min-height:0;
   }
 
+  /* Stesse proporzioni di MOBILE_VIEWBOX in script.js */
   #symbolCanvas{
-    transform:scale(.92);
-    transform-origin:center center;
+    height:auto;
+    aspect-ratio:540 / 500;
   }
 
   .word-row{
-    left:14px;
-    right:14px;
-    bottom:14px;
+    position:static;
   }
 
   .word-row input{
@@ -553,7 +569,21 @@ button{
     grid-template-columns:1fr;
   }
 
+  /* Vista allargata: tutto schermo, disegno da bordo a bordo */
   .symbol-card.is-expanded{
-    inset:10px;
+    inset:0;
+    border:0;
+    border-radius:0;
+  }
+
+  .symbol-card.is-expanded .symbol-stage{
+    flex:1;
+    width:auto;
+    margin:0 -14px;
+  }
+
+  .symbol-card.is-expanded #symbolCanvas{
+    height:100%;
+    aspect-ratio:auto;
   }
 }
