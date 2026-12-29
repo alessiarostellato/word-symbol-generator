@@ -184,6 +184,73 @@ button{
   opacity:1;
 }
 
+/* Avviso sulla visibilità del colore: compare insieme al simbolo */
+.contrast-note{
+  position:absolute;
+  left:18px;
+  bottom:82px;
+  width:200px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:11px 14px;
+  border-radius:16px;
+  visibility:hidden;
+}
+
+.symbol-card.has-symbol .contrast-note{
+  visibility:visible;
+}
+
+.contrast-note svg{
+  width:24px;
+  height:24px;
+  flex:none;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:2;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+
+.contrast-note svg path{
+  display:none;
+}
+
+.contrast-note[data-level="good"] .mark-good,
+.contrast-note[data-level="ok"] .mark-ok,
+.contrast-note[data-level="bad"] .mark-bad{
+  display:block;
+}
+
+.contrast-note strong,
+.contrast-note span{
+  display:block;
+  white-space:nowrap;
+}
+
+.contrast-note strong{
+  font-size:15px;
+  font-weight:700;
+  line-height:1.25;
+  letter-spacing:-.02em;
+}
+
+.contrast-note span{
+  margin-top:1px;
+  font-size:13px;
+  font-weight:500;
+  line-height:1.3;
+}
+
+.contrast-note[data-level="good"]{ background:#D3F3DC; color:#0E4A25; }
+.contrast-note[data-level="ok"]{ background:#FFEDB0; color:#584000; }
+.contrast-note[data-level="bad"]{ background:#FFD9D6; color:#7A1410; }
+
+.is-dark .contrast-note[data-level="good"]{ background:#143D25; color:#A5EDBD; }
+.is-dark .contrast-note[data-level="ok"]{ background:#463808; color:#FFE07A; }
+.is-dark .contrast-note[data-level="bad"]{ background:#54191A; color:#FFBDB8; }
+
 .word-row{
   position:absolute;
   left:18px;
@@ -571,6 +638,14 @@ button{
 
   .symbol-hint{
     font-size:32px;
+  }
+
+  .contrast-note{
+    position:static;
+    width:calc(50% - 5px);
+    margin-bottom:10px;
+    padding:11px 12px;
+    gap:10px;
   }
 
   .word-row{
