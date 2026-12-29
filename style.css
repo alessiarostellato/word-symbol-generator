@@ -399,6 +399,7 @@ button{
 
 .export-actions button{
   height:54px;
+  color:#111;
   border:1px solid rgba(17,17,17,.12);
   border-radius:14px;
   background:#fff;
