@@ -10,6 +10,9 @@ const themeBtn = document.getElementById("themeBtn");
 const expandBtn = document.getElementById("expandBtn");
 const gridBtn = document.getElementById("gridBtn");
 const symbolCard = document.getElementById("symbolCard");
+const contrastNote = document.getElementById("contrastNote");
+const contrastMode = document.getElementById("contrastMode");
+const contrastText = document.getElementById("contrastText");
 const hueKnob = document.getElementById("hueKnob");
 const hueTrack = document.querySelector(".hue-track");
 
@@ -456,8 +459,36 @@ function renderSymbol() {
   }
 }
 
+function luminance(hex) {
+  const [r, g, b] = [1, 3, 5].map(i => {
+    const v = parseInt(hex.slice(i, i + 2), 16) / 255;
+    return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+function contrastRatio(hexA, hexB) {
+  const a = luminance(hexA);
+  const b = luminance(hexB);
+  return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+}
+
+// Avviso: quanto si vede il colore scelto sullo sfondo attivo.
+// Gli sfondi sono gli stessi di .symbol-card in style.css
+function updateContrastNote() {
+  const ratio = contrastRatio(currentColor, darkPreview ? "#101114" : "#FFFFFF");
+  const level = ratio >= 4.5 ? "good" : ratio >= 3 ? "ok" : "bad";
+  const mode = darkPreview ? "Dark mode" : "Light mode";
+  const text = { good: "Easy to see", ok: "Acceptable", bad: "Hard to see" }[level];
+
+  contrastNote.dataset.level = level;
+  if (contrastMode.textContent !== mode) contrastMode.textContent = mode;
+  if (contrastText.textContent !== text) contrastText.textContent = text;
+}
+
 function updateSymbol() {
   renderSymbol();
+  updateContrastNote();
 }
 
 function exportSvg() {
@@ -520,6 +551,7 @@ function toggleDarkPreview() {
   symbolCard.classList.toggle("is-dark", darkPreview);
   themeBtn.setAttribute("aria-pressed", darkPreview);
   drawGrid();
+  updateContrastNote();
 }
 
 function toggleExpanded() {
