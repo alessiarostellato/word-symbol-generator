@@ -297,6 +297,7 @@ function updateColorBox() {
   `;
   colorBox.style.setProperty("--cursor-x", `${clamp(currentS, 0, 100)}%`);
   colorBox.style.setProperty("--cursor-y", `${clamp(100 - currentV, 0, 100)}%`);
+  colorBox.style.setProperty("--cursor-color", hsvToHex(currentH, currentS, currentV));
 }
 
 function saveColor(hex) {
@@ -413,6 +414,9 @@ function renderSymbol() {
 
   const { counts, uniqueLetters } = parseWord(input.value);
   const color = currentColor;
+
+  // La frase iniziale si vede solo finché non c'è un simbolo
+  symbolCard.classList.toggle("has-symbol", uniqueLetters.length > 0);
 
   for (let i = 0; i < uniqueLetters.length; i++) {
     for (let j = 0; j < i; j++) {
